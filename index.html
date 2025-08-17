@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Lesson: Ethical AI, Misinformation, and Deepfakes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Neutrals -->
+    <!-- Application Structure Plan: The application follows a linear, narrative structure that mirrors the provided lesson plan. It's designed for a teacher-led presentation on a projector. The structure progresses from basic definitions to interactive activities and a final quiz. Sections include: 1) Hook/Intro, 2) Defining Misinformation (interactive reveal), 3) Explaining Deepfakes (interactive comparison), 4) The Dangers (clickable cards), 5) "Spot the Fake" Activity (interactive quiz with feedback), 6) Final Quiz. This sequential flow was chosen to build knowledge logically and maintain student engagement in a classroom setting without individual computers. -->
+    <!-- Visualization & Content Choices: Report Info: Definitions of misinformation/deepfakes. -> Goal: Inform/Compare. -> Viz/Method: Side-by-side text with interactive reveals and comparisons using HTML/CSS/JS. -> Interaction: Click to reveal definitions, click buttons to check answers. -> Justification: Breaks down concepts into digestible, engaging parts suitable for 8th graders. | Report Info: Dangers of altered media. -> Goal: Organize/Inform. -> Viz/Method: A grid of clickable cards. -> Interaction: Clicking a card reveals details. -> Justification: Prevents information overload by allowing focused exploration. | Report Info: Quiz questions. -> Goal: Assess. -> Viz/Method: Interactive quiz forms. -> Interaction: Select answers and get immediate feedback. -> Justification: Gamifies learning and provides instant reinforcement. No charts are needed as the source material is qualitative. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #333;
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #D97706; 
+            border-bottom-color: #D97706;
+        }
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .btn-primary {
+            background-color: #F59E0B;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #D97706;
+        }
+        .btn-secondary {
+            background-color: #E5E7EB;
+            color: #374151;
+            transition: background-color 0.3s;
+        }
+        .btn-secondary:hover {
+            background-color: #D1D5DB;
+        }
+        .quiz-option {
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .quiz-option:hover {
+            background-color: #FEF3C7;
+        }
+        .quiz-option.selected {
+            background-color: #FBBF24;
+            border-color: #F59E0B;
+            color: white;
+        }
+        .feedback {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold text-amber-600">Ethical AI</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#intro" class="nav-link">Introduction</a>
+                <a href="#misinformation" class="nav-link">Misinformation</a>
+                <a href="#deepfakes" class="nav-link">Deepfakes</a>
+                <a href="#dangers" class="nav-link">Dangers</a>
+                <a href="#activity" class="nav-link">Activity</a>
+                <a href="#quiz" class="nav-link">Quiz</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="intro" class="text-center min-h-[60vh] flex flex-col justify-center items-center">
+            <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">Can You Trust What You See Online?</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl">
+                What if a computer could create a video of someone saying something they never actually said? Let's explore the world of altered media, from simple fake news to advanced AI-powered deepfakes.
+            </p>
+        </section>
+
+        <section id="misinformation" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">What is Misinformation?</h2>
+                <p class="text-gray-600 mt-2 max-w-2xl mx-auto">This is the first step in understanding altered media. It's something we see every day, often without realizing it.</p>
+            </div>
+            <div class="bg-white p-8 rounded-lg shadow-lg max-w-2xl mx-auto text-center">
+                <div id="misinfo-definition" class="hidden mb-4">
+                    <p class="text-lg text-amber-800 bg-amber-50 p-4 rounded-md"><strong>Misinformation</strong> is false or inaccurate information that is spread, regardless of intent to deceive. It's often shared by people who believe it's true.</p>
+                </div>
+                <p class="text-lg mb-6">Simple edits to text or images can completely change a story's meaning. Have you seen a surprising headline shared by a friend? It might be misinformation.</p>
+                <button id="reveal-misinfo-btn" class="btn-primary font-bold py-2 px-6 rounded-full">Click to Reveal the Definition</button>
+            </div>
+        </section>
+
+        <section id="deepfakes" class="py-16 bg-gray-50 rounded-xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">A Step Further: What are Deepfakes?</h2>
+                <p class="text-gray-600 mt-2 max-w-2xl mx-auto">This is where Artificial Intelligence enters the picture, creating super-realistic fake videos or audio that are very difficult to spot.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 items-center max-w-4xl mx-auto">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h3 class="font-bold text-xl mb-2">How it Works</h3>
+                    <p class="mb-4">AI learns a person's face and voice from many real videos. Then, it can generate new video or audio, making it seem like that person is saying or doing something completely new.</p>
+                    <p class="text-amber-800 bg-amber-50 p-4 rounded-md"><strong>Deepfakes</strong> are synthetic media where a person in an existing image or video is replaced with someone else's likeness.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+                    <h3 class="font-bold text-xl mb-4">Spotting the Clues</h3>
+                    <p class="mb-4">Even the best deepfakes can have small errors. Being a "digital detective" means looking for these clues.</p>
+                    <ul class="text-left list-disc list-inside space-y-2">
+                        <li>Unnatural blinking or eye movement.</li>
+                        <li>Awkward facial expressions or movements.</li>
+                        <li>Blurry or inconsistent areas on the video.</li>
+                        <li>Strange lighting that doesn't match the scene.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="dangers" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Why is This Dangerous?</h2>
+                <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Manipulated media isn't just a prank. It can have serious real-world consequences. Click on each card to learn more.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card bg-white p-6 rounded-lg shadow-lg text-center cursor-pointer" onclick="toggleDanger(this)">
+                    <div class="front">
+                        <div class="text-4xl mb-4">👤</div>
+                        <h3 class="font-bold text-xl">Public Figures</h3>
+                        <p class="text-gray-500 mt-2">Click to see the impact.</p>
+                    </div>
+                    <div class="back hidden">
+                        <p>A fake video of a world leader declaring war or a CEO announcing a fake company failure could cause panic and chaos. It undermines trust in our leaders and institutions.</p>
+                    </div>
+                </div>
+                <div class="card bg-white p-6 rounded-lg shadow-lg text-center cursor-pointer" onclick="toggleDanger(this)">
+                    <div class="front">
+                        <div class="text-4xl mb-4">👥</div>
+                        <h3 class="font-bold text-xl">Ordinary People</h3>
+                        <p class="text-gray-500 mt-2">Click to see the impact.</p>
+                    </div>
+                    <div class="back hidden">
+                        <p>Deepfakes can be used for bullying, creating fake evidence in disputes, or ruining someone's reputation. It can cause immense personal and emotional harm.</p>
+                    </div>
+                </div>
+                <div class="card bg-white p-6 rounded-lg shadow-lg text-center cursor-pointer" onclick="toggleDanger(this)">
+                    <div class="front">
+                        <div class="text-4xl mb-4">🤝</div>
+                        <h3 class="font-bold text-xl">Our Trust</h3>
+                        <p class="text-gray-500 mt-2">Click to see the impact.</p>
+                    </div>
+                    <div class="back hidden">
+                        <p>The biggest danger is the erosion of trust. If we can't believe what we see and hear, it becomes harder to agree on facts and have meaningful conversations as a society.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="activity" class="py-16 bg-gray-50 rounded-xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Activity: Be a Digital Detective!</h2>
+                <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Let's test your skills. Look at the following examples and decide if they are real or potentially fake. There's no score, just practice!</p>
+            </div>
+            <div id="activity-container" class="space-y-8 max-w-3xl mx-auto">
+            </div>
+        </section>
+        
+        <section id="quiz" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Final Quiz</h2>
+                <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Time to check your understanding. Answer the following questions based on the lesson.</p>
+            </div>
+            <div id="quiz-container" class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+                <div id="quiz-questions"></div>
+                <button id="submit-quiz-btn" class="btn-primary font-bold py-3 px-8 rounded-full mt-8 w-full">Check My Answers</button>
+                <div id="quiz-results" class="hidden mt-6 text-center"></div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="text-center py-6 border-t">
+        <p class="text-gray-500">A lesson on digital literacy and critical thinking.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href').substring(1) === entry.target.id);
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+            
+            navLinks.forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            const revealMisinfoBtn = document.getElementById('reveal-misinfo-btn');
+            const misinfoDefinition = document.getElementById('misinfo-definition');
+            revealMisinfoBtn.addEventListener('click', () => {
+                misinfoDefinition.classList.toggle('hidden');
+                revealMisinfoBtn.textContent = misinfoDefinition.classList.contains('hidden') ? 'Click to Reveal the Definition' : 'Hide Definition';
+            });
+
+            const activityContainer = document.getElementById('activity-container');
+            const activities = [
+                {
+                    type: 'image',
+                    content: 'A photo shows a shark swimming on a flooded city street after a hurricane.',
+                    explanation: 'This is a classic fake! This image appears after almost every major flood but has been repeatedly debunked. It\'s a composite of two different photos.',
+                    isFake: true
+                },
+                {
+                    type: 'text',
+                    content: 'A news headline reads: "Study Shows Chocolate Cures All Diseases". The article quotes a "Dr. Choco".',
+                    explanation: 'This is likely fake. Sensational headlines and unbelievable claims are major red flags. Always check the source and look for real scientific evidence.',
+                    isFake: true
+                },
+                {
+                    type: 'video',
+                    content: 'You see a video of a famous actor endorsing a product you\'ve never heard of. Their mouth movements seem slightly out of sync with their words.',
+                    explanation: 'This could be a deepfake. Unnatural movements and poor synchronization are key giveaways. Official brand channels would be the real source for such endorsements.',
+                    isFake: true
+                }
+            ];
+
+            activities.forEach((item, index) => {
+                const activityEl = document.createElement('div');
+                activityEl.className = 'bg-white p-6 rounded-lg shadow';
+                activityEl.innerHTML = `
+                    <p class="text-lg mb-4"><strong>Scenario ${index + 1}:</strong> ${item.content}</p>
+                    <div class="flex justify-center space-x-4">
+                        <button class="btn-secondary font-bold py-2 px-6 rounded-full" onclick="checkActivity(${index}, true)">Vote: Fake</button>
+                        <button class="btn-secondary font-bold py-2 px-6 rounded-full" onclick="checkActivity(${index}, false)">Vote: Real</button>
+                    </div>
+                    <p id="feedback-${index}" class="feedback mt-4 p-3 rounded-md"></p>
+                `;
+                activityContainer.appendChild(activityEl);
+            });
+
+            window.checkActivity = (index, userVote) => {
+                const feedbackEl = document.getElementById(`feedback-${index}`);
+                const correctVote = activities[index].isFake;
+                if (userVote === correctVote) {
+                    feedbackEl.textContent = `Correct! ${activities[index].explanation}`;
+                    feedbackEl.className = 'feedback mt-4 p-3 rounded-md bg-green-100 text-green-800';
+                } else {
+                    feedbackEl.textContent = `Good try! ${activities[index].explanation}`;
+                    feedbackEl.className = 'feedback mt-4 p-3 rounded-md bg-red-100 text-red-800';
+                }
+                feedbackEl.style.display = 'block';
+            };
+            
+            const quizContainer = document.getElementById('quiz-questions');
+            const quizData = [
+                {
+                    question: "What is the main difference between misinformation and a deepfake?",
+                    options: ["Misinformation is always text, deepfakes are always video.", "Deepfakes use AI to create realistic fake content, while misinformation is just any false info.", "There is no difference.", "Misinformation is intentional, deepfakes are accidental."],
+                    answer: "Deepfakes use AI to create realistic fake content, while misinformation is just any false info."
+                },
+                {
+                    question: "Name one danger of deepfakes discussed in the lesson.",
+                    options: ["They can be used to create funny memes.", "They can ruin a person's reputation or spread political lies.", "They use too much internet data.", "They are difficult to create."],
+                    answer: "They can ruin a person's reputation or spread political lies."
+                },
+                {
+                    question: "How can you help prevent the spread of misinformation?",
+                    options: ["Share everything that looks interesting.", "Only share news from your favorite celebrity.", "Think before you share, and check the source of the information.", "Delete your social media accounts."],
+                    answer: "Think before you share, and check the source of the information."
+                },
+                {
+                    question: "Why is it important to be a 'digital detective'?",
+                    options: ["To solve online crimes for the police.", "To win arguments online.", "To critically evaluate online content and avoid being fooled by fakes.", "To find the best deals when shopping."],
+                    answer: "To critically evaluate online content and avoid being fooled by fakes."
+                },
+                {
+                    question: "What technology is primarily used to create deepfakes?",
+                    options: ["Microsoft Word", "Artificial Intelligence (AI)", "Digital Cameras", "Photoshop"],
+                    answer: "Artificial Intelligence (AI)"
+                }
+            ];
+
+            quizData.forEach((q, index) => {
+                const questionEl = document.createElement('div');
+                questionEl.className = 'mb-6';
+                questionEl.innerHTML = `<p class="font-semibold mb-3">${index + 1}. ${q.question}</p>`;
+                
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'space-y-2';
+                
+                q.options.forEach(option => {
+                    const optionEl = document.createElement('div');
+                    optionEl.textContent = option;
+                    optionEl.className = 'quiz-option p-3 border rounded-lg cursor-pointer';
+                    optionEl.onclick = () => {
+                        const parent = optionEl.parentElement;
+                        parent.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+                        optionEl.classList.add('selected');
+                    };
+                    optionsContainer.appendChild(optionEl);
+                });
+                
+                questionEl.appendChild(optionsContainer);
+                quizContainer.appendChild(questionEl);
+            });
+
+            const submitQuizBtn = document.getElementById('submit-quiz-btn');
+            const quizResults = document.getElementById('quiz-results');
+
+            submitQuizBtn.addEventListener('click', () => {
+                let score = 0;
+                const questions = quizContainer.querySelectorAll('.mb-6');
+                questions.forEach((question, index) => {
+                    const selected = question.querySelector('.quiz-option.selected');
+                    const options = question.querySelectorAll('.quiz-option');
+                    const correctAnswer = quizData[index].answer;
+
+                    options.forEach(option => {
+                        option.style.pointerEvents = 'none';
+                        if (option.textContent === correctAnswer) {
+                            option.classList.add('bg-green-200', 'border-green-400');
+                        }
+                    });
+
+                    if (selected) {
+                        if (selected.textContent === correctAnswer) {
+                            score++;
+                        } else {
+                            selected.classList.add('bg-red-200', 'border-red-400');
+                        }
+                    }
+                });
+                
+                quizResults.innerHTML = `<h3 class="text-2xl font-bold">You scored ${score} out of ${quizData.length}!</h3>`;
+                quizResults.classList.remove('hidden');
+                submitQuizBtn.style.display = 'none';
+            });
+        });
+
+        function toggleDanger(card) {
+            const front = card.querySelector('.front');
+            const back = card.querySelector('.back');
+            front.classList.toggle('hidden');
+            back.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
